@@ -1,0 +1,485 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas El<3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0a1f2e 0%, #1b3b4f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(6px);
+            border-radius: 3rem 3rem 2rem 2rem;
+            padding: 2.5rem 2rem 2.5rem 2rem;
+            box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 800px;
+            width: fit-content;
+            transition: all 0.2s;
+        }
+
+        .greeting {
+            font-size: clamp(2.5rem, 12vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #fff4e0;
+            text-shadow: 0 0 10px #f7c35c, 0 0 20px #d43b3b, 0 0 30px #b82e2e;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            line-height: 1.2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.2em;
+            flex-wrap: wrap;
+        }
+
+        .greeting span {
+            display: inline-block;
+            transform: rotate(-2deg);
+        }
+
+        .greeting .heart {
+            color: #ff6b7c;
+            text-shadow: 0 0 15px #ff2a4b, 0 0 30px #ffb3b3;
+            font-size: 0.9em;
+            animation: pulse 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) rotate(-2deg); }
+            50% { transform: scale(1.15) rotate(-2deg); }
+            100% { transform: scale(1) rotate(-2deg); }
+        }
+
+        /* Tree container */
+        .tree-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin: 0.5rem 0 1rem 0;
+            position: relative;
+            min-height: 280px;
+        }
+
+        .tree {
+            position: relative;
+            width: 260px;
+            height: 240px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Tree layers (green triangles) */
+        .tree-layer {
+            width: 0;
+            height: 0;
+            border-left: 70px solid transparent;
+            border-right: 70px solid transparent;
+            border-bottom: 80px solid #1e7a3b;
+            margin-bottom: -18px;
+            filter: drop-shadow(0 4px 6px #0e3d1e);
+            transition: all 0.2s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tree-layer:nth-child(1) {
+            border-left-width: 70px;
+            border-right-width: 70px;
+            border-bottom-width: 80px;
+            border-bottom-color: #2b8c4a;
+            z-index: 3;
+        }
+
+        .tree-layer:nth-child(2) {
+            border-left-width: 55px;
+            border-right-width: 55px;
+            border-bottom-width: 75px;
+            border-bottom-color: #1f7a3b;
+            margin-top: -8px;
+            z-index: 4;
+        }
+
+        .tree-layer:nth-child(3) {
+            border-left-width: 40px;
+            border-right-width: 40px;
+            border-bottom-width: 65px;
+            border-bottom-color: #146b30;
+            margin-top: -8px;
+            z-index: 5;
+        }
+
+        /* Trunk */
+        .trunk {
+            width: 24px;
+            height: 38px;
+            background: #7b4f2b;
+            border-radius: 6px 6px 4px 4px;
+            margin-top: -10px;
+            box-shadow: inset -2px -3px 0 #4e2e18, 0 5px 8px #0a0a0a;
+            z-index: 1;
+            position: relative;
+        }
+
+        /* Star */
+        .star {
+            position: absolute;
+            top: -8px;
+            font-size: 3rem;
+            filter: drop-shadow(0 0 12px gold) drop-shadow(0 0 25px #fbbf24);
+            color: #ffd966;
+            z-index: 20;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { text-shadow: 0 0 8px gold; transform: scale(0.95); }
+            to { text-shadow: 0 0 25px #ffb347, 0 0 40px #f7c35c; transform: scale(1.05); }
+        }
+
+        /* Gifts container - overlapping the tree */
+        .gifts {
+            display: flex;
+            gap: 1.8rem;
+            justify-content: center;
+            margin-top: -30px;
+            position: relative;
+            z-index: 30;
+            flex-wrap: wrap;
+        }
+
+        .gift {
+            cursor: pointer;
+            transition: transform 0.25s ease, filter 0.2s;
+            filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.4));
+            text-align: center;
+            width: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            user-select: none;
+        }
+
+        .gift:hover {
+            transform: translateY(-8px) scale(1.02);
+            filter: drop-shadow(0 16px 12px rgba(0, 0, 0, 0.5));
+        }
+
+        .gift:active {
+            transform: scale(0.98);
+        }
+
+        /* Gift box design */
+        .gift-box {
+            width: 100px;
+            height: 90px;
+            background: #c0392b;
+            border-radius: 8px 8px 12px 12px;
+            position: relative;
+            box-shadow: inset -5px -5px 0 #96281b, 0 0 0 2px #f1c40f, 0 0 0 4px #a93226;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            transition: all 0.2s;
+            margin-bottom: 6px;
+            background: linear-gradient(145deg, #d64535, #b03a2e);
+            border-bottom: 5px solid #7b241c;
+        }
+
+        .gift-box::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 20px;
+            background: #f39c12;
+            border-radius: 6px 6px 0 0;
+            box-shadow: 0 4px 0 #b86d0e;
+            border-left: 2px solid #f1c40f;
+            border-right: 2px solid #f1c40f;
+        }
+
+        .gift-box::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 70px;
+            background: #f1c40f;
+            border-radius: 4px;
+            box-shadow: 0 0 0 2px #e67e22;
+            opacity: 0.9;
+        }
+
+        .gift-label {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: white;
+            text-shadow: 0 0 10px #f1c40f, 0 0 20px #e67e22, 2px 2px 0 #96281b;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            margin-top: -8px;
+            z-index: 5;
+            letter-spacing: 1px;
+            backdrop-filter: blur(2px);
+            line-height: 1.4;
+        }
+
+        /* second gift different color */
+        .gift:nth-child(2) .gift-box {
+            background: #2e86c1;
+            box-shadow: inset -5px -5px 0 #1b4f72, 0 0 0 2px #f1c40f, 0 0 0 4px #1f618d;
+            background: linear-gradient(145deg, #3a8fd9, #2471a3);
+            border-bottom: 5px solid #154360;
+        }
+
+        .gift:nth-child(2) .gift-box::before {
+            background: #e67e22;
+            box-shadow: 0 4px 0 #b85e0e;
+            border-left: 2px solid #f39c12;
+            border-right: 2px solid #f39c12;
+        }
+
+        .gift:nth-child(2) .gift-box::after {
+            background: #f1c40f;
+            box-shadow: 0 0 0 2px #d35400;
+        }
+
+        /* Modal / reveal area */
+        .reveal-panel {
+            margin-top: 2rem;
+            background: rgba(10, 20, 25, 0.8);
+            border-radius: 2rem;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid #f1c40f88;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 25px #00000055, inset 0 0 15px #fbbf2430;
+            transition: all 0.3s ease;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .reveal-content {
+            color: #f0f0f0;
+            font-size: 1.4rem;
+            font-weight: 500;
+            line-height: 1.5;
+            max-width: 550px;
+            transition: all 0.3s;
+            word-break: break-word;
+        }
+
+        .photo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .photo-icon {
+            font-size: 3.5rem;
+            filter: drop-shadow(0 0 10px #f1c40f);
+        }
+
+        .photo-message {
+            background: #1e2f3a;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            border: 2px dashed #f1c40f;
+            color: #ffecb3;
+            font-weight: 500;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-message span {
+            font-size: 1.2rem;
+            background: #0e1a22;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+        }
+
+        .message-bubble {
+            background: #1e3b4a;
+            padding: 1rem 1.8rem;
+            border-radius: 40px 40px 40px 8px;
+            border-left: 6px solid #f1c40f;
+            box-shadow: 0 0 25px #fbbf2440;
+            font-size: 1.5rem;
+            color: #fff9e6;
+            font-weight: 500;
+        }
+
+        .message-bubble .heart-emoji {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 8px #ff6b6b);
+        }
+
+        .reset-hint {
+            font-size: 0.85rem;
+            color: #b0c4d9;
+            margin-top: 1.5rem;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="greeting">
+            <span>Merry</span>
+            <span>Christmas</span>
+            <span>El</span>
+            <span class="heart">&lt;3</span>
+        </div>
+
+        <div class="tree-wrapper">
+            <div class="tree">
+                <!-- tree layers -->
+                <div class="tree-layer"></div>
+                <div class="tree-layer"></div>
+                <div class="tree-layer"></div>
+                <!-- trunk -->
+                <div class="trunk"></div>
+                <!-- star -->
+                <div class="star">⭐</div>
+            </div>
+        </div>
+
+        <!-- two gifts -->
+        <div class="gifts">
+            <div class="gift" id="gift1" data-gift="1">
+                <div class="gift-box"></div>
+                <div class="gift-label">#1</div>
+            </div>
+            <div class="gift" id="gift2" data-gift="2">
+                <div class="gift-box"></div>
+                <div class="gift-label">#2</div>
+            </div>
+        </div>
+
+        <!-- reveal area (photos / message) -->
+        <div class="reveal-panel" id="revealPanel">
+            <div class="reveal-content" id="revealContent">
+                🎄 Click a gift! 🎁
+            </div>
+        </div>
+        <div class="reset-hint">✨ click #1 for photo · click #2 for message ✨</div>
+    </div>
+
+    <script>
+        (function() {
+            const revealContent = document.getElementById('revealContent');
+            const gift1 = document.getElementById('gift1');
+            const gift2 = document.getElementById('gift2');
+
+            // photo data (simulated photos – using emojis & stylized representation)
+            function getPhotoReveal() {
+                return `
+                    <div class="photo-placeholder">
+                        <div class="photo-icon">📸🎄</div>
+                        <div class="photo-message">
+                            <span>🏠✨ family</span>
+                            <span>🎅🎁 joy</span>
+                            <span>❄️⛄ memories</span>
+                            <span>🕯️❤️ warmth</span>
+                        </div>
+                        <div style="font-size: 1.2rem; color: #f7e3b2; margin-top: 0.5rem;">
+                            (photo of us — Christmas 2023)
+                        </div>
+                    </div>
+                `;
+            }
+
+            // message data
+            function getMessageReveal() {
+                return `
+                    <div class="message-bubble">
+                        <span class="heart-emoji">❤️</span> 
+                        Merry Christmas, El! 
+                        <span class="heart-emoji">❤️</span><br>
+                        <span style="font-size: 1.1rem; display: block; margin-top: 10px;">
+                            Wishing you love, laughter, and all the magic of the season. 
+                            You're so special to me. <3
+                        </span>
+                    </div>
+                `;
+            }
+
+            // reset to default
+            function resetReveal() {
+                revealContent.innerHTML = '🎄 Click a gift! 🎁';
+            }
+
+            // handle gift 1 click — photo
+            gift1.addEventListener('click', function(e) {
+                e.stopPropagation();
+                revealContent.innerHTML = getPhotoReveal();
+            });
+
+            // handle gift 2 click — message
+            gift2.addEventListener('click', function(e) {
+                e.stopPropagation();
+                revealContent.innerHTML = getMessageReveal();
+            });
+
+            // optional: clicking the panel background resets? Not necessary, but we can add a subtle reset on double click or something.
+            // Instead, let's make it friendly: clicking on reveal panel itself does nothing, but we keep reset as is.
+            // To make it extra clear, maybe user can click anywhere in reveal area to reset? No, we don't want that.
+            // but we can add a reset if someone clicks on the tree? not needed.
+
+            // Add a tiny reset on clicking the star/tree area? Not required. but can reset if user clicks on empty tree? maybe too intrusive.
+            // Let's keep it as is. They can click gifts again to switch.
+
+            // BUT if someone clicks the reveal panel, we don't change anything, good.
+            // However, maybe we want to allow user to "reset" by clicking the panel with a subtle hint? not needed.
+
+            // We'll also handle keyboard accessibility (already click works).
+            // Prevent accidental clicks inside panel from propagating.
+            document.getElementById('revealPanel').addEventListener('click', function(e) {
+                e.stopPropagation(); // just to avoid any weirdness
+            });
+
+            // Ensure gift clicks don't bubble up and cause issues
+        })();
+    </script>
+</body>
+</html></pre>
+        </body>
+    </html>
